@@ -15,6 +15,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
@@ -33,10 +34,20 @@ public class Division {
 
     @OneToMany(mappedBy = "division", cascade = CascadeType.ALL, orphanRemoval = true)
     @JsonManagedReference
-    private List<Location> locations;
+    private List<Lobby> lobbies;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "zone_id")
     @JsonBackReference
     private Zone zone;
+
+    // Synchronize both sides of the relationship in Java memory
+    public void addLobby(Lobby lobby) {
+
+        if(this.lobbies == null) {
+            this.lobbies = new ArrayList<>();
+        }
+        this.lobbies.add(lobby);
+        lobby.setDivision(this);
+    }
 }

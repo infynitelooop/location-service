@@ -1,7 +1,7 @@
 package com.infyniteloop.location_service.location.repository;
 
 import com.infyniteloop.location_service.location.entity.Division;
-import com.infyniteloop.location_service.location.entity.Location;
+import com.infyniteloop.location_service.location.entity.Lobby;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
@@ -10,8 +10,8 @@ import java.util.Optional;
 import java.util.UUID;
 
 @Repository
-public interface LocationRepository extends JpaRepository<Location, UUID> {
+public interface LobbyRepository extends JpaRepository<Lobby, UUID> {
 
-    Optional<Location> findByName(String locationName);
-    List<Location> findByDivision(Division division);
+    Optional<Lobby> findByLobbyCode(String lobbyCode);
+    List<Lobby> findByDivision(Division division);
 }

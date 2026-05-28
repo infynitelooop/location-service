@@ -9,6 +9,7 @@ import java.util.UUID;
 
 @Repository
 public interface ZoneRepository extends JpaRepository<Zone, UUID> {
+    Optional<Zone> findByCode(String code);
     Optional<Zone> findByName(String name);
 }
 

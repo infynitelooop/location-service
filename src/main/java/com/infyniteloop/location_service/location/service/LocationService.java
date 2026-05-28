@@ -1,7 +1,7 @@
 package com.infyniteloop.location_service.location.service;
 
-import com.infyniteloop.location_service.location.entity.Location;
-import com.infyniteloop.location_service.location.repository.LocationRepository;
+import com.infyniteloop.location_service.location.entity.Lobby;
+import com.infyniteloop.location_service.location.repository.LobbyRepository;
 import exception.NotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -10,14 +10,16 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class LocationService {
 
-    private final LocationRepository locationRepository;
+    private final LobbyRepository lobbyRepository;
 
-    public Location findByName(String locationName) {
-        return locationRepository.findByName(locationName)
-                .orElseThrow(() -> new NotFoundException( " Location not found : " + locationName));
+    public Lobby findByLobbyCode(String lobbyCode) {
+        return lobbyRepository.findByLobbyCode(lobbyCode)
+                .orElseThrow(() -> new NotFoundException( " Lobby not found : " + lobbyCode));
     }
 
-    public Location save(Location location) {
-        return locationRepository.save(location);
+
+
+    public Lobby save(Lobby lobby) {
+        return lobbyRepository.save(lobby);
     }
 }
